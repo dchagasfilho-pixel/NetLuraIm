@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hidden { display: none; }
+        #catalog-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+        }
+        #back-button {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1000;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main id="home-screen">
+        <header>
+            <h1>Quem está assistindo?</h1>
+        </header>
+        <section aria-label="Perfis disponíveis">
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="netflix-plataform-main/catalogo/catalogo.html" aria-label="Selecionar perfil Vingador" data-perfil-nome="Steve" data-perfil-imagem="assets/Perfil-1.jpg">
+                        <figure>
+                            <img src="assets/Perfil-1.jpg" alt="Perfil do usuário Vingador">
+                            <figcaption>Steve</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="netflix-plataform-main/catalogo/catalogo.html" aria-label="Selecionar perfil Matrix" data-perfil-nome="Wyvaldy" data-perfil-imagem="assets/Perfil-2.jpg">
+                        <figure>
+                            <img src="assets/Perfil-2.jpg" alt="Perfil do usuário Matrix">
+                            <figcaption>Wyvaldy</figcaption>
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <button id="back-button" class="hidden" type="button">Voltar</button>
+    <iframe id="catalog-frame" class="hidden" title="Catálogo Netflix"></iframe>
+
+    <script>
+        const homeScreen = document.getElementById('home-screen');
+        const catalogFrame = document.getElementById('catalog-frame');
+        const backButton = document.getElementById('back-button');
+
+        document.querySelectorAll('.profile a').forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+
+                const nomePerfil = link.dataset.perfilNome;
+                const imagemPerfil = link.dataset.perfilImagem;
+
+                if (nomePerfil) {
+                    localStorage.setItem('perfilAtivoNome', nomePerfil);
+                }
+                if (imagemPerfil) {
+                    localStorage.setItem('perfilAtivoImagem', imagemPerfil);
+                }
+
+                const pageUrl = link.getAttribute('href');
+                catalogFrame.src = pageUrl;
+                homeScreen.classList.add('hidden');
+                catalogFrame.classList.remove('hidden');
+                backButton.classList.remove('hidden');
+            });
+        });
+
+        backButton.addEventListener('click', () => {
+            catalogFrame.src = '';
+            catalogFrame.classList.add('hidden');
+            backButton.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+        });
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>
